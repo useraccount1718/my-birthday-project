@@ -1,0 +1,245 @@
+/* 1. GLOBAL STYLES */
+:root {
+    --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    --accent-pink: #ff4d6d;
+    --card-white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px; /* Required for the flip animation on Page 4 */
+}
+
+/* 2. PAGE TRANSITIONS */
+.page {
+    display: none; 
+    opacity: 0;
+    animation: fadeIn 0.8s ease-in-out forwards;
+    text-align: center; /* Center content on all pages */
+}
+
+.page.active { 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. LAYOUT CONTAINER (Pages 2 & 3) */
+.content-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    position: relative;
+    width: 95%;
+    max-width: 1200px;
+}
+
+/* 4. PAGE 2: PHOTO GRID */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    flex: 0 1 550px; 
+}
+
+.photo-grid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 6px solid white;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* 5. PAGE 3: LOVE LETTER & DECORATIONS */
+.bg-questions {
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 100px;
+    opacity: 0.15;
+    z-index: -1; 
+    pointer-events: none;
+}
+
+.bg-questions span {
+    font-size: 8rem;
+    color: var(--accent-pink);
+    font-weight: bold;
+}
+
+.love-letter {
+    background: #fffcf2;
+    padding: 40px 50px;
+    border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    flex: 0 1 600px;
+    z-index: 1;
+    text-align: left;
+}
+
+.love-letter p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: #333;
+    margin: 0;
+}
+
+/* 6. RIGHT SIDEBAR CARDS (Used on Page 2 & 3) */
+.text-card-right, .note-sidebar {
+    background: var(--card-white);
+    padding: 40px 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    flex: 0 0 280px;
+    height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1;
+    position: relative;
+    text-align: left;
+}
+
+.sidebar-title, .script-font {
+    font-family: 'Dancing Script', cursive;
+    color: var(--accent-pink);
+}
+
+.sidebar-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin: 0;
+    padding-left: 10px;
+}
+
+.sidebar-desc {
+    font-size: 0.85rem;
+    color: #888;
+    text-align: left;
+    padding: 0 10px;
+    line-height: 1.5;
+}
+
+.three-dots {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    bottom: 40px;
+    left: 35px;
+}
+
+.three-dots span {
+    width: 7px;
+    height: 7px;
+    background: #e0e0e0;
+    border-radius: 50%;
+}
+
+/* 7. PAGE 4: INTERACTIVE REVEAL CARDS */
+.page-title-card {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.reason-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.reason-card {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    height: 120px;
+    width: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    font-size: 2.5rem;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    backface-visibility: hidden;
+}
+
+.reason-card.revealed {
+    background: #fff5f7;
+    color: #333;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ffe0e6;
+    transform: rotateY(360deg);
+}
+
+/* 8. BUTTONS */
+.btn {
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: transform 0.2s;
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+.play-btn {
+    background: var(--accent-pink);
+    color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    line-height: 1.2;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+    align-self: center;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.btn:hover, .play-btn:hover {
+    transform: scale(1.05);
+}
